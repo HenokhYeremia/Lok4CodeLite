@@ -140,7 +140,7 @@ Data non-authentication disimpan dalam satu box Hive: `lok4code_box`. Session da
 
 ## Firebase Authentication
 
-- Project Firebase: `Lok4CodeLite` (`lok4codelite-1462300075`)
+- Project Firebase: `Lok4CodeLite` (`lok4codelite`)
 - Provider: Email/Password
 - Register: `createUserWithEmailAndPassword`
 - Login: `signInWithEmailAndPassword`
@@ -149,7 +149,7 @@ Data non-authentication disimpan dalam satu box Hive: `lok4code_box`. Session da
 - Nama pengguna disimpan pada Firebase profile melalui `updateDisplayName`
 - Konfigurasi Android tersedia di `lib/firebase_options.dart` dan `android/app/google-services.json`
 
-Untuk setup ulang project Firebase, buka **Firebase Console → Authentication → Sign-in method**, aktifkan **Email/Password**, lalu jalankan `flutterfire configure` jika identitas aplikasi Android berubah.
+Provider **Email/Password** telah aktif. Untuk setup ulang, buka **Firebase Console → Authentication → Sign-in method**, lalu jalankan `flutterfire configure` jika identitas aplikasi Android berubah.
 
 ---
 

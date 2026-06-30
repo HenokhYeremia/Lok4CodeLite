@@ -53,10 +53,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCco2xDM2e5POxLb53UOHdqzFSMj8VZo9E',
-    appId: '1:468381157593:android:4e374292184e32165796c8',
-    messagingSenderId: '468381157593',
-    projectId: 'lok4codelite-1462300075',
-    storageBucket: 'lok4codelite-1462300075.firebasestorage.app',
+    apiKey: 'AIzaSyCYIF-T9RY6R_0g4LLowG1EU-rzPU7kRG8',
+    appId: '1:47520233164:android:0f6c64f5e9e257dd373469',
+    messagingSenderId: '47520233164',
+    projectId: 'lok4codelite',
+    storageBucket: 'lok4codelite.firebasestorage.app',
   );
 }

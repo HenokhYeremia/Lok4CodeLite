@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "468381157593",
-    "project_id": "lok4codelite-1462300075",
-    "storage_bucket": "lok4codelite-1462300075.firebasestorage.app"
+    "project_number": "47520233164",
+    "project_id": "lok4codelite",
+    "storage_bucket": "lok4codelite.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:468381157593:android:4e374292184e32165796c8",
+        "mobilesdk_app_id": "1:47520233164:android:0f6c64f5e9e257dd373469",
         "android_client_info": {
           "package_name": "com.lok4code.lok4code_mobile_lite"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCco2xDM2e5POxLb53UOHdqzFSMj8VZo9E"
+          "current_key": "AIzaSyCYIF-T9RY6R_0g4LLowG1EU-rzPU7kRG8"
         }
       ],
       "services": {

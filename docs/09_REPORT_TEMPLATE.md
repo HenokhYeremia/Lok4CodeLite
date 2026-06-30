@@ -253,7 +253,7 @@ final authControllerProvider = StateNotifierProvider<AuthController, AuthState>(
 
 ## 9. Authentication dan Local Storage
 
-**Authentication:** Firebase Authentication Email/Password pada project `Lok4CodeLite` (`lok4codelite-1462300075`). Provider Email/Password harus diaktifkan melalui Firebase Console. Password dan session tidak disimpan di Hive.
+**Authentication:** Firebase Authentication Email/Password pada project `Lok4CodeLite` (`lok4codelite`). Provider Email/Password telah aktif dan diverifikasi melalui pengujian registrasi. Password dan session tidak disimpan di Hive.
 
 **Platform:** Hive (single box: `lok4code_box`)
 

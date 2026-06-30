@@ -156,10 +156,10 @@
 | Item | Detail |
 |------|--------|
 | **Tanggal** | 30 Juni 2026 |
-| **Firebase project** | `Lok4CodeLite` (`lok4codelite-1462300075`) |
+| **Firebase project** | `Lok4CodeLite` (`lok4codelite`) milik akun `henokholbrain@gmail.com` |
 | **Implementasi** | `firebase_core`, `firebase_auth`, FlutterFire Android config, `Firebase.initializeApp`, createUser/signIn/signOut/currentUser, dan `updateDisplayName` |
 | **Arsitektur** | `AuthController` dan `AuthRepository` tetap dipakai; UI auth tidak direfactor; Hive tetap untuk cache/progress/quiz/reminder |
 | **Command** | `flutter pub get` ✅, `flutter analyze` ✅ 0 issues, `flutter test` ✅ 8 tests, `flutter build apk --release` ✅ |
-| **APK** | 53,456,121 bytes; SHA-256 `78B736C2CB0A37456781FB9FB77EB0100BA39DB27AA195709C06781A8C745B98` |
-| **Manual verify** | Aktifkan provider Email/Password di Firebase Console, lalu smoke test register/login/logout/session pada device |
-| **Status** | ✅ CODE/BUILD DONE; provider/backend dan device flow perlu verifikasi |
+| **APK** | 53,456,097 bytes; SHA-256 `91216582435FFDFB806F6DB394A43E39337669429D480E67621AD666DCEC2DA0` |
+| **Backend verify** | Provider Email/Password aktif; registrasi API berhasil dan akun uji sementara telah dihapus |
+| **Status** | ✅ Firebase project dan provider terverifikasi; device flow siap diuji |
