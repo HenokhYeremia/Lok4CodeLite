@@ -6,6 +6,7 @@ import '../../quiz/domain/quiz_result_model.dart';
 import '../../progress/domain/progress_model.dart';
 import '../../../shared/widgets/loading_view.dart';
 import '../../../shared/widgets/error_view.dart';
+import '../../../shared/utils/navigation_guard.dart';
 
 class ProgressPage extends ConsumerStatefulWidget {
   const ProgressPage({super.key});
@@ -46,13 +47,17 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
       }
     });
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Progress Belajar'),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
+    return FallbackBackScope(
+      fallbackLocation: '/lessons',
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(onPressed: () => popOrGo(context, '/lessons')),
+          title: const Text('Progress Belajar'),
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+        ),
+        body: _buildBody(context, theme, state),
       ),
-      body: _buildBody(context, theme, state),
     );
   }
 

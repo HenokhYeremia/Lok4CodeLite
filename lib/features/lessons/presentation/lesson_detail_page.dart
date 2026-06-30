@@ -6,6 +6,7 @@ import '../../lessons/presentation/lessons_controller.dart';
 import '../../progress/presentation/progress_controller.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/error_view.dart';
+import '../../../shared/utils/navigation_guard.dart';
 
 class LessonDetailPage extends ConsumerWidget {
   final int lessonId;
@@ -22,9 +23,15 @@ class LessonDetailPage extends ConsumerWidget {
         .firstOrNull;
 
     if (lesson == null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('Detail Materi')),
-        body: const ErrorView(message: 'Materi tidak ditemukan.'),
+      return FallbackBackScope(
+        fallbackLocation: '/lessons',
+        child: Scaffold(
+          appBar: AppBar(
+            leading: BackButton(onPressed: () => popOrGo(context, '/lessons')),
+            title: const Text('Detail Materi'),
+          ),
+          body: const ErrorView(message: 'Materi tidak ditemukan.'),
+        ),
       );
     }
 
@@ -45,21 +52,25 @@ class LessonDetailPage extends ConsumerWidget {
       }
     });
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Detail Materi'),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _buildHeaderCard(context, theme, lesson, isCompleted),
-          const SizedBox(height: 16),
-          _buildContentCard(context, theme, lesson),
-          const SizedBox(height: 16),
-          _buildActionButtons(context, theme, lessonId, isCompleted, ref),
-        ],
+    return FallbackBackScope(
+      fallbackLocation: '/lessons',
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(onPressed: () => popOrGo(context, '/lessons')),
+          title: const Text('Detail Materi'),
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _buildHeaderCard(context, theme, lesson, isCompleted),
+            const SizedBox(height: 16),
+            _buildContentCard(context, theme, lesson),
+            const SizedBox(height: 16),
+            _buildActionButtons(context, theme, lessonId, isCompleted, ref),
+          ],
+        ),
       ),
     );
   }
@@ -213,7 +224,7 @@ class LessonDetailPage extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         OutlinedButton.icon(
-          onPressed: () => context.go('/quiz'),
+          onPressed: () => context.push('/quiz'),
           icon: const Icon(Icons.quiz_outlined),
           label: const Text('Mulai Quiz'),
           style: OutlinedButton.styleFrom(
@@ -222,12 +233,12 @@ class LessonDetailPage extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         TextButton(
-          onPressed: () => context.go('/progress'),
+          onPressed: () => context.push('/progress'),
           child: const Text('Lihat Progress Belajar'),
         ),
         const SizedBox(height: 8),
         TextButton(
-          onPressed: () => context.pop(),
+          onPressed: () => popOrGo(context, '/lessons'),
           child: const Text('Kembali ke daftar materi'),
         ),
       ],

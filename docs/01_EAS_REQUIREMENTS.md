@@ -59,9 +59,9 @@
 | Item | Status |
 |------|--------|
 | flutter analyze clean | DONE (0 issues) |
-| flutter test | DONE (8 tests passed) |
+| flutter test | DONE (10 tests passed) |
 | flutter build apk --release success | DONE |
-| APK size wajar | DONE (53,456,097 bytes / 51.0 MB) |
+| APK size wajar | DONE (53,488,865 bytes / 51.0 MB) |
 | APK final | `release/Lok4Code-Mobile-Lite-Henokh-1462300075.apk` |
 
 ---

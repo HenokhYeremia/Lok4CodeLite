@@ -372,7 +372,7 @@ Video demonstrasi harus berdurasi maksimal lima menit dan menunjukkan identitas 
 
 ## 17. Pengujian Aplikasi
 
-Pengujian otomatis telah dijalankan menggunakan `flutter test` dengan hasil delapan test lulus. `flutter analyze` juga menghasilkan nol issue dan build APK release berhasil. Pengujian registrasi pada backend Firebase telah berhasil menggunakan akun uji sementara yang kemudian dihapus. Skenario yang memerlukan interaksi fisik perangkat tetap harus diverifikasi melalui final smoke test sebelum laporan diekspor ke PDF.
+Pengujian otomatis telah dijalankan menggunakan `flutter test` dengan hasil sepuluh test lulus. `flutter analyze` juga menghasilkan nol issue dan build APK release berhasil. Pengujian registrasi pada backend Firebase telah berhasil menggunakan akun uji sementara yang kemudian dihapus. Skenario yang memerlukan interaksi fisik perangkat tetap harus diverifikasi melalui final smoke test sebelum laporan diekspor ke PDF.
 
 | No | Skenario Pengujian | Hasil yang Diharapkan | Status Saat Draft |
 |---:|---|---|---|
@@ -435,4 +435,3 @@ Berdasarkan implementasi tersebut, Lok4Code Mobile Lite telah memenuhi komponen 
 - [ ] Perbarui status pengujian manual sesuai hasil aktual.
 - [ ] Periksa kembali tata letak setelah dipindahkan ke Word/Google Docs.
 - [ ] Export dokumen menjadi PDF.
-

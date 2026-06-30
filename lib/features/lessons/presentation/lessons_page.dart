@@ -9,6 +9,7 @@ import '../../../shared/widgets/loading_view.dart';
 import '../../../shared/widgets/error_view.dart';
 import '../../../shared/widgets/empty_view.dart';
 import '../../progress/presentation/progress_controller.dart';
+import '../../../shared/utils/navigation_guard.dart';
 
 class LessonsPage extends ConsumerStatefulWidget {
   const LessonsPage({super.key});
@@ -35,34 +36,40 @@ class _LessonsPageState extends ConsumerState<LessonsPage> {
     final authState = ref.watch(authControllerProvider);
     final lessonsState = ref.watch(lessonsControllerProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lok4Code'),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        automaticallyImplyLeading: false,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.bar_chart),
-            tooltip: 'Progress',
-            onPressed: () => context.go('/progress'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            tooltip: 'Pengaturan',
-            onPressed: () => context.go('/settings'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Logout',
-            onPressed: () => _onLogout(context),
-          ),
-        ],
-      ),
-      body: RefreshIndicator(
-        onRefresh: () =>
-            ref.read(lessonsControllerProvider.notifier).refreshLessons(),
-        child: _buildBody(context, theme, authState, lessonsState),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) confirmAndExitApp(context);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Lok4Code'),
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+          automaticallyImplyLeading: false,
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.bar_chart),
+              tooltip: 'Progress',
+              onPressed: () => context.push('/progress'),
+            ),
+            IconButton(
+              icon: const Icon(Icons.settings),
+              tooltip: 'Pengaturan',
+              onPressed: () => context.push('/settings'),
+            ),
+            IconButton(
+              icon: const Icon(Icons.logout),
+              tooltip: 'Logout',
+              onPressed: () => _onLogout(context),
+            ),
+          ],
+        ),
+        body: RefreshIndicator(
+          onRefresh: () =>
+              ref.read(lessonsControllerProvider.notifier).refreshLessons(),
+          child: _buildBody(context, theme, authState, lessonsState),
+        ),
       ),
     );
   }
@@ -201,7 +208,7 @@ class _LessonsPageState extends ConsumerState<LessonsPage> {
         ),
         subtitle: const Text('Kerjakan quiz dasar coding sekarang'),
         trailing: ElevatedButton(
-          onPressed: () => context.go('/quiz'),
+          onPressed: () => context.push('/quiz'),
           child: const Text('Mulai'),
         ),
       ),
@@ -233,7 +240,7 @@ class _LessonsPageState extends ConsumerState<LessonsPage> {
   }
 
   void _openDetail(LessonModel lesson) {
-    context.go('/lessons/${lesson.id}');
+    context.push('/lessons/${lesson.id}');
   }
 
   void _onLogout(BuildContext context) async {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../auth/presentation/auth_controller.dart';
 import 'notification_controller.dart';
+import '../../shared/utils/navigation_guard.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -42,26 +43,30 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       }
     });
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Pengaturan'),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _buildReminderCard(context, theme, state),
-          const SizedBox(height: 16),
-          _buildPermissionCard(context, theme, state),
-          const SizedBox(height: 16),
-          _buildTestNotificationCard(context, theme, state),
-          const SizedBox(height: 16),
-          _buildInfoCard(context, theme, authState),
-          const SizedBox(height: 16),
-          _buildLogoutButton(context, theme, authState),
-          const SizedBox(height: 32),
-        ],
+    return FallbackBackScope(
+      fallbackLocation: '/lessons',
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(onPressed: () => popOrGo(context, '/lessons')),
+          title: const Text('Pengaturan'),
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _buildReminderCard(context, theme, state),
+            const SizedBox(height: 16),
+            _buildPermissionCard(context, theme, state),
+            const SizedBox(height: 16),
+            _buildTestNotificationCard(context, theme, state),
+            const SizedBox(height: 16),
+            _buildInfoCard(context, theme, authState),
+            const SizedBox(height: 16),
+            _buildLogoutButton(context, theme, authState),
+            const SizedBox(height: 32),
+          ],
+        ),
       ),
     );
   }

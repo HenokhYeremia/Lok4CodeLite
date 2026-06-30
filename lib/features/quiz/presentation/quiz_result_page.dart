@@ -20,144 +20,153 @@ class QuizResultPage extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Hasil Quiz'),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        automaticallyImplyLeading: false,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            Container(
-              width: 140,
-              height: 140,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: result.isPassed
-                    ? Colors.green.shade50
-                    : Colors.orange.shade50,
-                border: Border.all(
-                  color: result.isPassed ? Colors.green : Colors.orange,
-                  width: 4,
-                ),
-              ),
-              alignment: Alignment.center,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${result.score}',
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: result.isPassed ? Colors.green : Colors.orange,
-                    ),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) context.go('/lessons');
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Hasil Quiz'),
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+          automaticallyImplyLeading: false,
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
+              Container(
+                width: 140,
+                height: 140,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: result.isPassed
+                      ? Colors.green.shade50
+                      : Colors.orange.shade50,
+                  border: Border.all(
+                    color: result.isPassed ? Colors.green : Colors.orange,
+                    width: 4,
                   ),
-                  Text(
-                    'skor',
-                    style: TextStyle(
-                      color: result.isPassed ? Colors.green : Colors.orange,
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              decoration: BoxDecoration(
-                color: result.isPassed
-                    ? Colors.green.shade50
-                    : Colors.orange.shade50,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                result.isPassed ? 'LULUS' : 'BELUM LULUS',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: result.isPassed ? Colors.green : Colors.orange,
-                  fontSize: 16,
                 ),
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              result.isPassed
-                  ? 'Mantap, kamu sudah memahami materi dasar.'
-                  : 'Belum apa-apa, ulangi materi dan coba lagi.',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: Colors.grey.shade700,
-              ),
-            ),
-            const SizedBox(height: 32),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+                alignment: Alignment.center,
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildStatRow(
-                      'Jumlah Soal',
-                      '${result.totalQuestions}',
-                      Icons.quiz_outlined,
-                      theme,
+                    Text(
+                      '${result.score}',
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: result.isPassed ? Colors.green : Colors.orange,
+                      ),
                     ),
-                    const Divider(),
-                    _buildStatRow(
-                      'Jawaban Benar',
-                      '${result.correctAnswers}',
-                      Icons.check_circle_outline,
-                      theme,
-                      valueColor: Colors.green,
-                    ),
-                    const Divider(),
-                    _buildStatRow(
-                      'Jawaban Salah',
-                      '${result.totalQuestions - result.correctAnswers}',
-                      Icons.cancel_outlined,
-                      theme,
-                      valueColor: Colors.red,
-                    ),
-                    const Divider(),
-                    _buildStatRow(
-                      'Status',
-                      result.isPassed ? 'Lulus' : 'Belum Lulus',
-                      Icons.flag_outlined,
-                      theme,
-                      valueColor: result.isPassed
-                          ? Colors.green
-                          : Colors.orange,
+                    Text(
+                      'skor',
+                      style: TextStyle(
+                        color: result.isPassed ? Colors.green : Colors.orange,
+                        fontSize: 14,
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            AppButton(
-              label: 'Ulangi Quiz',
-              onPressed: () {
-                ref.read(quizControllerProvider.notifier).restartQuiz();
-                context.go('/quiz');
-              },
-            ),
-            const SizedBox(height: 12),
-            AppButton(
-              label: 'Lihat Progress',
-              isOutlined: true,
-              onPressed: () => context.go('/progress'),
-            ),
-            const SizedBox(height: 12),
-            AppButton(
-              label: 'Kembali ke Materi',
-              isOutlined: true,
-              onPressed: () => context.go('/lessons'),
-            ),
-            const SizedBox(height: 32),
-          ],
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: result.isPassed
+                      ? Colors.green.shade50
+                      : Colors.orange.shade50,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  result.isPassed ? 'LULUS' : 'BELUM LULUS',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: result.isPassed ? Colors.green : Colors.orange,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                result.isPassed
+                    ? 'Mantap, kamu sudah memahami materi dasar.'
+                    : 'Belum apa-apa, ulangi materi dan coba lagi.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: Colors.grey.shade700,
+                ),
+              ),
+              const SizedBox(height: 32),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      _buildStatRow(
+                        'Jumlah Soal',
+                        '${result.totalQuestions}',
+                        Icons.quiz_outlined,
+                        theme,
+                      ),
+                      const Divider(),
+                      _buildStatRow(
+                        'Jawaban Benar',
+                        '${result.correctAnswers}',
+                        Icons.check_circle_outline,
+                        theme,
+                        valueColor: Colors.green,
+                      ),
+                      const Divider(),
+                      _buildStatRow(
+                        'Jawaban Salah',
+                        '${result.totalQuestions - result.correctAnswers}',
+                        Icons.cancel_outlined,
+                        theme,
+                        valueColor: Colors.red,
+                      ),
+                      const Divider(),
+                      _buildStatRow(
+                        'Status',
+                        result.isPassed ? 'Lulus' : 'Belum Lulus',
+                        Icons.flag_outlined,
+                        theme,
+                        valueColor: result.isPassed
+                            ? Colors.green
+                            : Colors.orange,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              AppButton(
+                label: 'Ulangi Quiz',
+                onPressed: () {
+                  ref.read(quizControllerProvider.notifier).restartQuiz();
+                  context.go('/quiz');
+                },
+              ),
+              const SizedBox(height: 12),
+              AppButton(
+                label: 'Lihat Progress',
+                isOutlined: true,
+                onPressed: () => context.go('/progress'),
+              ),
+              const SizedBox(height: 12),
+              AppButton(
+                label: 'Kembali ke Materi',
+                isOutlined: true,
+                onPressed: () => context.go('/lessons'),
+              ),
+              const SizedBox(height: 32),
+            ],
+          ),
         ),
       ),
     );

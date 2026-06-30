@@ -21,7 +21,7 @@
 | 11 | Link repository diisi di laporan | MANUAL ACTION | Ganti `[ISI_LINK_REPOSITORY_GITHUB]` |
 | 12 | Link APK diisi di laporan | MANUAL ACTION | Ganti `[ISI_LINK_APK_GOOGLE_DRIVE_ATAU_GITHUB_RELEASE]` |
 | 13 | Link video demo diisi di laporan | MANUAL ACTION | Ganti `[ISI_LINK_VIDEO_DEMO]` |
-| 14 | Aplikasi sudah dites penuh | MANUAL ACTION | 8 automated tests PASS, backend Firebase terverifikasi, APK terpasang; selesaikan smoke test UI dan notifikasi di device |
+| 14 | Aplikasi sudah dites penuh | MANUAL ACTION | 10 automated tests PASS, backend Firebase terverifikasi, APK terpasang; selesaikan smoke test UI dan notifikasi di device |
 | 15 | Submit seluruh link/file di Elitag | MANUAL ACTION | Lakukan setelah repo, APK, video, dan PDF siap |
 | 16 | Firebase Email/Password aktif | DONE | Provider aktif pada project `lok4codelite`; registrasi backend berhasil diuji |
 | 17 | Laporan PDF selesai | MANUAL ACTION | Isi screenshot/link, finalisasi layout, lalu export draft Markdown ke PDF |
