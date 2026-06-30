@@ -160,6 +160,6 @@
 | **Implementasi** | `firebase_core`, `firebase_auth`, FlutterFire Android config, `Firebase.initializeApp`, createUser/signIn/signOut/currentUser, dan `updateDisplayName` |
 | **Arsitektur** | `AuthController` dan `AuthRepository` tetap dipakai; UI auth tidak direfactor; Hive tetap untuk cache/progress/quiz/reminder |
 | **Command** | `flutter pub get` ✅, `flutter analyze` ✅ 0 issues, `flutter test` ✅ 8 tests, `flutter build apk --release` ✅ |
-| **APK** | 53,456,097 bytes; SHA-256 `91216582435FFDFB806F6DB394A43E39337669429D480E67621AD666DCEC2DA0` |
+| **APK** | 53,456,097 bytes; SHA-256 `41543108FF5902CA4626B658B648D83AED7DFF63D068B5F817D87C9320C1FD03` |
 | **Backend verify** | Provider Email/Password aktif; registrasi API berhasil dan akun uji sementara telah dihapus |
 | **Status** | ✅ Firebase project dan provider terverifikasi; device flow siap diuji |

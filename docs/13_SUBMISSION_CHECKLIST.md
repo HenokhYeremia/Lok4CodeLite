@@ -8,22 +8,23 @@
 
 | No | Item | Status | Catatan |
 |----|------|--------|---------|
-| 1 | Repository GitHub public | MANUAL ACTION | Folder `.git` lokal kosong/belum valid; jalankan git init, commit source, buat repo public, lalu push |
+| 1 | Repository GitHub public | MANUAL VERIFY | Source dan APK release sudah dipush; pastikan visibility repository **Public** sebelum submit |
 | 2 | README.md lengkap | DONE | Identitas, fitur, arsitektur, cara install |
-| 3 | Folder docs/ lengkap (13 file) | DONE | Dari requirements sampai submission checklist |
+| 3 | Dokumentasi project lengkap | DONE | Dokumen requirement, checklist, template, dan draft laporan final tersedia |
 | 4 | Flutter analyze 0 issues | DONE | ✅ |
 | 5 | APK release berhasil dibuild | DONE | 51.0MB, release/Lok4Code-Mobile-Lite-Henokh-1462300075.apk |
 | 6 | APK diupload (Google Drive / Releases) | MANUAL ACTION | Upload dan dapatkan link |
 | 7 | Video demo maksimal 5 menit | MANUAL ACTION | Rekam sesuai script docs/11 |
 | 8 | Video diupload (YouTube / Google Drive) | MANUAL ACTION | Upload dan dapatkan link |
 | 9 | Screenshot aplikasi (10-15 gambar) | MANUAL ACTION | Capture sesuai docs/12 |
-| 10 | Laporan PDF selesai | MANUAL ACTION | Isi screenshot, konversi dari markdown |
-| 11 | Link repository diisi di laporan | MANUAL ACTION | Ganti [ISI_LINK_REPOSITORY] |
-| 12 | Link APK diisi di laporan | MANUAL ACTION | Ganti [ISI_LINK_APK] |
-| 13 | Link video demo diisi di laporan | MANUAL ACTION | Ganti [ISI_LINK_VIDEO_DEMO] |
-| 14 | Aplikasi sudah dites penuh | MANUAL ACTION | 8 automated tests PASS; ulangi smoke test final di device karena ADB terputus |
+| 10 | Draft laporan EAS final | READY | `docs/LAPORAN_EAS_FINAL.md` siap dipindahkan ke Word/Google Docs |
+| 11 | Link repository diisi di laporan | MANUAL ACTION | Ganti `[ISI_LINK_REPOSITORY_GITHUB]` |
+| 12 | Link APK diisi di laporan | MANUAL ACTION | Ganti `[ISI_LINK_APK_GOOGLE_DRIVE_ATAU_GITHUB_RELEASE]` |
+| 13 | Link video demo diisi di laporan | MANUAL ACTION | Ganti `[ISI_LINK_VIDEO_DEMO]` |
+| 14 | Aplikasi sudah dites penuh | MANUAL ACTION | 8 automated tests PASS, backend Firebase terverifikasi, APK terpasang; selesaikan smoke test UI dan notifikasi di device |
 | 15 | Submit seluruh link/file di Elitag | MANUAL ACTION | Lakukan setelah repo, APK, video, dan PDF siap |
-| 16 | Firebase Email/Password aktif | MANUAL VERIFY | Firebase Console → Authentication → Sign-in method → Email/Password |
+| 16 | Firebase Email/Password aktif | DONE | Provider aktif pada project `lok4codelite`; registrasi backend berhasil diuji |
+| 17 | Laporan PDF selesai | MANUAL ACTION | Isi screenshot/link, finalisasi layout, lalu export draft Markdown ke PDF |
 
 ---
 
@@ -59,32 +60,29 @@
 
 ## D. Checklist Laporan PDF
 
+Draft utama: `docs/LAPORAN_EAS_FINAL.md`
+
 | No | Bagian Laporan | Status |
 |----|---------------|--------|
-| 1 | Cover (nama, NBI, kelas, judul) | ✅ Identitas utama sudah diisi; lengkapi nama universitas |
-| 2 | Bab 1: Latar Belakang | ✅ Siap |
-| 3 | Bab 2: Tujuan Aplikasi | ✅ Siap |
-| 4 | Bab 3: Deskripsi Singkat | ✅ Siap |
-| 5 | Bab 4: Alur Logika Program | ✅ Siap |
-| 6 | Bab 5: Arsitektur Program | ✅ Siap |
-| 7 | Bab 6: Fitur Aplikasi | ✅ Siap |
-| 8 | Bab 7: State Management | ✅ Siap |
-| 9 | Bab 8: API yang Digunakan | ✅ Siap |
-| 10 | Bab 9: Local Storage | ✅ Siap |
-| 11 | Bab 10: Native Device Feature | ✅ Siap |
-| 12 | Bab 11: Screenshot | Perlu diisi screenshot |
-| 13 | Bab 12-14: Link (Video, Repo, APK) | Perlu diisi link |
-| 14 | Bab 15: Kesimpulan | ✅ Siap |
+| 1 | Cover dan identitas | READY |
+| 2 | Latar belakang, tujuan, deskripsi, dan alur logika | READY |
+| 3 | Arsitektur, struktur folder, fitur, dan state management | READY |
+| 4 | API, local storage, native device, dan validasi | READY |
+| 5 | Screenshot antarmuka | MANUAL ACTION — isi screenshot asli |
+| 6 | Link repository, APK, dan video | MANUAL ACTION — isi link final |
+| 7 | Pengujian dan kesesuaian requirement | DRAFT READY — perbarui hasil smoke test manual |
+| 8 | Kesimpulan dan lampiran | READY |
+| 9 | Export Word/Google Docs ke PDF | MANUAL ACTION |
 
 ---
 
 ## E. Catatan Penting
 
 - **Link placeholder yang perlu diganti:**
-  - `[ISI_LINK_REPOSITORY]` → ganti dengan URL GitHub repo
-  - `[ISI_LINK_APK]` → ganti dengan URL Google Drive / Releases
+  - `[ISI_LINK_REPOSITORY_GITHUB]` → ganti dengan URL GitHub repository public
+  - `[ISI_LINK_APK_GOOGLE_DRIVE_ATAU_GITHUB_RELEASE]` → ganti dengan URL APK public
   - `[ISI_LINK_VIDEO_DEMO]` → ganti dengan URL YouTube / Google Drive
-  - `[MASUKKAN_SCREENSHOT_DI_SINI]` → ganti dengan gambar screenshot
+  - Seluruh placeholder `[MASUKKAN_SCREENSHOT_..._DI_SINI]` → ganti dengan screenshot aplikasi asli
 
 - **Pastikan sebelum submit:**
   - `flutter analyze` tidak ada error.
